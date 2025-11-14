@@ -162,6 +162,13 @@ const sanitizeServiceName1 = (name) => {
    .join(' ');
 };
 
+const getImage = (name) => {
+  try {
+    return require(`../assets/${sanitizeServiceName(name)}.jpg`);
+  } catch (error) {
+    return require("../assets/ii.jpg"); // fallback image
+  }
+};
 
   return (
     <div className="min-h-screen bg-white">
@@ -253,7 +260,7 @@ const sanitizeServiceName1 = (name) => {
               >
                 <div className="aspect-[1]">
                   <img
-                    src={require(`../assets/${sanitizeServiceName(category.category)}.jpg`)}
+                    src={getImage(category.category)}
                     alt={category.category}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
